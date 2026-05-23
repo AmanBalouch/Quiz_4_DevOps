@@ -1,0 +1,12 @@
+docker network create monitoring
+
+docker run -d --name prometheus --network monitoring  -p 9090:9090   -v ./node_alerts.yml:/etc/prometheus/node_alerts.yml   -v ./prometheus.yml:/etc/prometheus/prometheus.yml prom/prometheus
+
+
+docker run -d --name alertmanager --network monitoring -p 9093:9093 -v "./alertmanager.yml":/etc/alertmanager/alertmanager.yml quay.io/prometheus/alertmanager:latest
+
+
+
+
+
+
